@@ -1,0 +1,42 @@
+@RationalFibre.ThreeP.keller_fieldGenerator_isAut : ∀ {k : Type u_1} [inst : Field k] [IsAlgClosed k] [CharZero k]
+  {F G : RationalFibre.Poly2 k}, RationalFibre.IsKeller F G → RationalFibre.IsFieldGenerator F → RationalFibre.IsAut F G
+'RationalFibre.ThreeP.keller_fieldGenerator_isAut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalFibre.ThreeP.theorem3P_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalFibre.keller_fieldGenerator_isAut_of_threeP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalFibre.PR.lemmaPRStatement_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalFibre.isAut_of_poly_in_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalFibre.no_laurent_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalFibre.keller_fieldGenerator_isAut_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalFibre.shear_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def RationalFibre.Poly2.{u_1} : (K : Type u_1) → [CommSemiring K] → Type (max u_1 0) :=
+fun K [CommSemiring K] => MvPolynomial (Fin 2) K
+@[reducible] def RationalFibre.FunField.{u_2} : (K : Type u_2) → [Field K] → Type u_2 :=
+fun K [Field K] => FractionRing (RationalFibre.Poly2 K)
+def RationalFibre.jac.{u_1} : {K : Type u_1} →
+  [inst : Field K] → RationalFibre.Poly2 K → RationalFibre.Poly2 K → RationalFibre.Poly2 K :=
+fun {K} [Field K] F G => (pderiv 0) F * (pderiv 1) G - (pderiv 1) F * (pderiv 0) G
+def RationalFibre.IsKeller.{u_1} : {K : Type u_1} →
+  [inst : Field K] → RationalFibre.Poly2 K → RationalFibre.Poly2 K → Prop :=
+fun {K} [Field K] F G => IsUnit (RationalFibre.jac F G)
+def RationalFibre.polyMap.{u_1} : {K : Type u_1} →
+  [inst : Field K] →
+    RationalFibre.Poly2 K → RationalFibre.Poly2 K → RationalFibre.Poly2 K →ₐ[K] RationalFibre.Poly2 K :=
+fun {K} [Field K] F G => aeval ![F, G]
+def RationalFibre.IsAut.{u_1} : {K : Type u_1} →
+  [inst : Field K] → RationalFibre.Poly2 K → RationalFibre.Poly2 K → Prop :=
+fun {K} [Field K] F G => Function.Bijective ⇑(RationalFibre.polyMap F G)
+def RationalFibre.IsFieldGenerator.{u_1} : {K : Type u_1} → [inst : Field K] → RationalFibre.Poly2 K → Prop :=
+fun {K} [Field K] F => ∃ t, K⟮(algebraMap (RationalFibre.Poly2 K) (RationalFibre.FunField K)) F, t⟯ = ⊤
+@RationalFibre.keller_fieldGenerator_isAut_of_threeP : ∀ {k : Type u_1} [inst : Field k] [IsAlgClosed k] [CharZero k],
+  RationalFibre.Theorem3PStatement k →
+    ∀ {F G : RationalFibre.Poly2 k},
+      RationalFibre.IsKeller F G → RationalFibre.IsFieldGenerator F → RationalFibre.IsAut F G
+@RationalFibre.ThreeP.theorem3P_holds : ∀ {k : Type u_1} [inst : Field k] [IsAlgClosed k] [CharZero k],
+  RationalFibre.Theorem3PStatement k
+@final_unfolded : ∀ {k : Type u_1} [inst : Field k] [IsAlgClosed k] [CharZero k] (F G : MvPolynomial (Fin 2) k),
+  IsUnit ((pderiv 0) F * (pderiv 1) G - (pderiv 1) F * (pderiv 0) G) →
+    (∃ t, k⟮(algebraMap (MvPolynomial (Fin 2) k) (FractionRing (MvPolynomial (Fin 2) k))) F, t⟯ = ⊤) →
+      Function.Bijective ⇑(aeval ![F, G])
+'RefereeFinal.final_unfolded' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanrun: exit 0
+FinalAudit rc=0 wall=26s
