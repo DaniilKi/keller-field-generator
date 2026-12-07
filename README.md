@@ -1,6 +1,6 @@
 # Plane Keller maps whose first coordinate is a field generator
 
-Share package, 7 December 2026. Author: Daniil Kiselev.
+7 December 2026. Author: Daniil Kiselev.
 
 **Claim.** Let k be an algebraically closed field of characteristic 0 and F, G ∈ k[x, y] with Jacobian determinant a nonzero constant. If F is a field generator (k(F, t) = k(x, y) for some t; equivalently, the generic fibre of F is a rational curve), then (F, G) is a polynomial automorphism of the plane.
 
@@ -50,3 +50,7 @@ The rebuild compiled one module at a time in about 40 minutes on a desktop PC.
 The long paper's status table and Section 11 say who checked what. Arguments that exist in hand form for the first time in the long paper, and so have had the least checking as text, are listed there: Lemma 4.3 and Theorem 4.4, the proof of Lemma 8.1, Steps 0 and 2 to 4 of Theorem 8.3, and the bound in Lemma 5.4. All of these are covered by the Lean proof.
 
 Corrections and comments are welcome.
+
+## Licence
+
+Papers: CC BY 4.0. Lean sources: Apache 2.0. See `LICENSE.md`.
