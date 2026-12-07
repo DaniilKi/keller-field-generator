@@ -2,6 +2,8 @@
 
 7 December 2026. Author: Daniil Kiselev.
 
+Archived on Zenodo: [doi:10.5281/zenodo.24946576](https://doi.org/10.5281/zenodo.24946576).
+
 **Claim.** Let k be an algebraically closed field of characteristic 0 and F, G ∈ k[x, y] with Jacobian determinant a nonzero constant. If F is a field generator (k(F, t) = k(x, y) for some t; equivalently, the generic fibre of F is a rational curve), then (F, G) is a polynomial automorphism of the plane.
 
 This is one case of the plane Jacobian conjecture. It does not settle the conjecture.
